@@ -158,6 +158,18 @@
       "license": "CC-BY-SA-4.0",
       "url": "https://github.com/gtts-ux/lambda_ai/releases/download/model-terra-4.1-r2/lambda-terra-4.1-r2.npz",
       "description": "Experimental 34.82M-parameter English conversation model, 1024-token context. Selected own chat-repair update 7000. Arithmetic remains unreliable (3/51 final); not a claim of twice general ability."
+    },
+    {
+      "id": "5-luna-demo",
+      "name": "5 Luna demo",
+      "revision": 1,
+      "language": "en",
+      "min_app_version": "0.9.1",
+      "format": "lambda-ai-transformer-v3",
+      "sha256": "f51f1519ac412b9332580d337be7fefea4ae6fc7e345611c5f3c960ee8a5ffaa",
+      "bytes": 71981636,
+      "url": "https://github.com/gtts-ux/lambda_ai/releases/download/model-5-luna-demo-r1/5-luna-demo-r1.npz",
+      "description": "Experimental 38.95M-parameter English demo trained from scratch on one Mac; snapshot at step 26,588 of a 72-hour run, still training. Authored dev set 54.9% (facts 88%, arithmetic 65%, chat 29%); makes mistakes. See the model card."
     }
   ],
   "retired": []

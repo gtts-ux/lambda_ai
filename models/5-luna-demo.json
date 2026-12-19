@@ -1,0 +1,19 @@
+{
+  "context": 256,
+  "width": 512,
+  "layers": 12,
+  "heads": 8,
+  "vocabulary": 2048,
+  "format": "lambda-ai-transformer-v3",
+  "name": "5 Luna demo",
+  "model_id": "5-luna-demo",
+  "language": "en",
+  "training_step": 26588,
+  "initialization": "Random weights; trained only on this Mac from programmatically generated, validated data. No pretrained or distilled models. Weights stored as float16.",
+  "min_app_version": "0.9.1",
+  "bytes": 71981636,
+  "sha256": "f51f1519ac412b9332580d337be7fefea4ae6fc7e345611c5f3c960ee8a5ffaa",
+  "parameters": 38953984,
+  "selected_update": 26588,
+  "status": "Experimental demo snapshot at owner request; training continues"
+}
