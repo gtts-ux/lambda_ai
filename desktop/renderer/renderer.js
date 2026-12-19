@@ -61,7 +61,7 @@ function applyState(next){
   S=next;applyAppearance();
   $('#profile-name').textContent=S.preferences.displayName;
   $('#profile-avatar').textContent=S.preferences.displayName.charAt(0).toUpperCase();
-  $('#sidebar-allowance').textContent=`${Math.floor(usagePercent())}% of limit available`;
+  $('#sidebar-allowance').textContent=`${Math.floor(usagePercent())}% of limit available`;$('#header-allowance').textContent=`${Math.floor(usagePercent())}% allowance left`;
   $('#chat-title').textContent=S.chat.title;
   $('#selected-model').textContent=pretty(S.chat.modelName);
   $('#chat-notice').textContent=S.chat.notice||'';$('#chat-notice').hidden=!S.chat.notice;
@@ -144,6 +144,7 @@ async function startGeneration(retry=false){
   if(!result){const state=await act('state');if(state)applyState(state);}
   $('#message-input').focus();
 }
+const familyBlurbs={mercury:'Fast and simple',venus:'Short Q&A and conversation',code:'Beginner coding',terra:'Remembers recent chat (recommended)',other:''};
 function closePopover(){const node=$('#popover');node.hidden=true;node.replaceChildren();node.classList.remove('model-picker');node.removeAttribute('role');node.removeAttribute('aria-label');node.onkeydown=null;$('#model-button').setAttribute('aria-expanded','false');popoverAnchor=null;}
 function positionPopover(anchor,up=false){
   const node=$('#popover');
@@ -170,7 +171,7 @@ function modelMenu(){
   for(const family of ['mercury','venus','code','terra','other']){
     const rows=S.models.filter(m=>m.installed_revision!=null&&m.family===family);if(!rows.length)continue;
     const current=rows.find(m=>m.id===S.chat.modelId),label=familyNames[family],panel='model-family-'+family;
-    content+=`<section class="model-family-section" data-model-family-section="${family}"><button id="${panel}-toggle" class="model-family-row ${current?'current-family':''}" data-model-family="${family}" aria-expanded="false" aria-controls="${panel}"><span class="model-family-emblem" aria-hidden="true">${label.charAt(0)}</span><span class="model-family-label"><strong>${esc(label)}</strong><small>${rows.length} ${rows.length===1?'model':'models'}${current?' · selected':''}</small></span><span class="family-chevron">${icon('chevron')}</span></button><div id="${panel}" class="model-family-versions" role="group" aria-labelledby="${panel}-toggle" hidden>`;
+    content+=`<section class="model-family-section" data-model-family-section="${family}"><button id="${panel}-toggle" class="model-family-row ${current?'current-family':''}" data-model-family="${family}" aria-expanded="false" aria-controls="${panel}"><span class="model-family-emblem" aria-hidden="true">${label.charAt(0)}</span><span class="model-family-label"><strong>${esc(label)}</strong><small>${familyBlurbs[family]?familyBlurbs[family]+' · ':''}${rows.length} ${rows.length===1?'model':'models'}${current?' · selected':''}</small></span><span class="family-chevron">${icon('chevron')}</span></button><div id="${panel}" class="model-family-versions" role="group" aria-labelledby="${panel}-toggle" hidden>`;
     for(const m of rows){
       const name=pretty(m.name),version=name.startsWith(label+' ')?name.slice(label.length+1):name,selected=S.chat.modelId===m.id;
       content+=`<button class="model-version-option" data-select-model="${esc(m.id)}" aria-label="Use ${esc(name)}" aria-pressed="${selected}" title="${esc(name)}"><span class="model-entry-label"><strong>${esc(version)}</strong><small>${size(m.bytes)}</small></span>${selected?'<span class="tick">'+icon('check')+'</span>':''}</button>`;
