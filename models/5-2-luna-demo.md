@@ -1,12 +1,12 @@
-# 5.2 Luna demo
+# 5.2 Luna
 
 Public experimental English demo, explicitly requested by the owner while the model is **still training**.
 It is a snapshot at **training step 37,824 (34.7 of a planned 72 hours)**, not a finished or qualified release.
-The earlier snapshot remains available as [5.1 Luna demo](5-luna-demo.md).
+The earlier snapshot remains available as [5.1 Luna demo](5-luna-demo.md); a newer one is [5.3 Luna beta](5-3-luna-beta.md).
 
 | Property | Value |
 | --- | --- |
-| ID / name | `5-2-luna-demo` / 5.2 Luna demo (internally "Luna 5") |
+| ID / name | `5-2-luna-demo` / 5.2 Luna (internally "Luna 5") |
 | Revision | 1 |
 | Parameters | 38,953,984 |
 | Architecture | 12 residual blocks, width 512, 8 heads, 256-token context, 2,048 byte-BPE vocabulary |
