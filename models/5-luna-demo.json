@@ -5,7 +5,7 @@
   "heads": 8,
   "vocabulary": 2048,
   "format": "lambda-ai-transformer-v3",
-  "name": "5 Luna demo",
+  "name": "5.1 Luna demo",
   "model_id": "5-luna-demo",
   "language": "en",
   "training_step": 26588,

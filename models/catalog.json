@@ -161,7 +161,7 @@
     },
     {
       "id": "5-luna-demo",
-      "name": "5 Luna demo",
+      "name": "5.1 Luna demo",
       "revision": 1,
       "language": "en",
       "min_app_version": "0.9.1",
@@ -170,6 +170,18 @@
       "bytes": 71981636,
       "url": "https://github.com/gtts-ux/lambda_ai/releases/download/model-5-luna-demo-r1/5-luna-demo-r1.npz",
       "description": "Experimental 38.95M-parameter English demo trained from scratch on one Mac; snapshot at step 26,588 of a 72-hour run, still training. Authored dev set 54.9% (facts 88%, arithmetic 65%, chat 29%); makes mistakes. See the model card."
+    },
+    {
+      "id": "5-2-luna-demo",
+      "name": "5.2 Luna demo",
+      "revision": 1,
+      "language": "en",
+      "min_app_version": "0.9.1",
+      "format": "lambda-ai-transformer-v3",
+      "sha256": "41327fab0b7936cfef95f9d406dc81fc2c84ce0009948bd4ed2f54b7fc961caf",
+      "bytes": 71990563,
+      "url": "https://github.com/gtts-ux/lambda_ai/releases/download/model-5-2-luna-demo-r1/5-2-luna-demo-r1.npz",
+      "description": "Experimental 38.95M-parameter English demo trained from scratch on one Mac; snapshot at step 37,824 of a 72-hour run, still training. Authored dev set 55.2% through the app engine (facts 88%, instruction 53%, arithmetic 62%, chat 36%); makes mistakes. See the model card."
     }
   ],
   "retired": []
