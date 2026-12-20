@@ -18,7 +18,7 @@ from .tls import https_context
 CATALOG_URL = "https://raw.githubusercontent.com/gtts-ux/lambda_ai/main/models/catalog.json"
 BUNDLED_CATALOG = Path(__file__).resolve().parent/"assets/catalog.json"
 DEFAULT_ID = "lambda-1.0"
-MAX_MODEL_BYTES = 160 * 1024 * 1024
+MAX_MODEL_BYTES = 2 * 1024 * 1024 * 1024  # raised from 160 MiB (GitHub release assets allow up to 2 GiB)
 
 
 def atomic_json(path, data):
